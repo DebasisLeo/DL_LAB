@@ -122,23 +122,18 @@ print("y shape:", y.shape)
 # 5. Train-test split
 # shuffle=False is important for time-series data
 
-split = int(len(X) * 0.8)
-
-X_train = X[:split]
-X_test = X[split:]
-
-y_train = y[:split]
-y_test = y[split:]
-
-print("Training data:", X_train.shape)
-print("Testing data:", X_test.shape)
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    shuffle=False
+)
 
 
 
 # RNN-CNN Model
 
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import SimpleRNN, Conv1D, Dense
+
 
 rnn_cnn_model = Sequential([
     Conv1D(
